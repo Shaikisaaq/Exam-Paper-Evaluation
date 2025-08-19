@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Style2.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Evaluation Page</h1>
+        <div id="step1">
+            <label for="usn">Enter USN:</label>
+            <input type="text" id="usn" name="usn" required>
+            <button onclick="nextStep()">Next</button>
+        </div>
+        <div id="step2" class="hidden">
+            <label for="questions">Select a Question:</label>
+            <select id="questions" name="questions"></select>
+            <button onclick="startCamera()">Open Camera</button>
+            <div id="cameraView" class="hidden">
+                <video id="video" autoplay></video>
+                <button id="captureButton" onclick="captureImage()">Capture Image</button>
+                <canvas id="canvas" class="hidden"></canvas>
+                <img id="capturedImage" src="" class="hidden">
+            </div>
+        </div>
+        <div id="step3" class="hidden">
+            <p id="evaluationResult"></p>
+            <button onclick="evaluateAnotherQuestion()">Evaluate Another Question</button>
+            <button onclick="completeEvaluation()">Complete Evaluation</button>
+        </div>
+        <div id="thankYou" class="hidden">
+            <h2>Thank You!</h2>
+            <p id="totalScore"></p>
+            <button onclick="evaluateNextStudent()">Evaluate Next Student</button>
+            <button onclick="goHome()">Go to Home Page</button>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script2.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evalsmart</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f4f8, #e6e7e9);
+            color: #333;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(75, 94, 199, 0.8);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 1s ease-out;
+            border-bottom: 5px solid #1e39be;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 5px;
+        }
+
+        p {
+            font-size: 1.3rem;
+        }
+
+        /* Hero Section Animation */
+        @keyframes slideIn {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        section {
+            padding: 40px 0;
+            position: relative;
+        }
+
+        /* Call to Action Button */
+        button {
+            background-color: #1e39be;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover {
+            background-color: #1e39be;
+            transform: translateY(-5px);
+        }
+
+        button:active {
+            transform: translateY(2px);
+        }
+
+        /* Animated Button Effect */
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 10%, transparent 40%);
+            transition: width 0.5s ease, height 0.5s ease;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        button:hover::before {
+            width: 0;
+            height: 0;
+        }
+
+        button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* About Section */
+        #about img {
+            margin-top: 20px;
+            width: 150px;
+            transition: transform 0.3s ease, opacity 0.6s;
+            border-radius: 50%;
+            border: 5px solid #2c33be;
+        }
+
+        #about img:hover {
+            transform: rotate(360deg) scale(1.1);
+            opacity: 0.9;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color:#1e39be;
+            margin: 10px auto;
+        }
+
+        .content p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Features Section */
+        .feature-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background-color: #ffffff;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 1.3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .feature-btn:hover {
+            background-color: #f0f4f8;
+            transform: translateY(-5px);
+        }
+
+        .feature-btn span {
+            float: right;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-btn:hover span {
+            transform: rotate(45deg);
+        }
+
+        .feature-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.3s ease;
+            opacity: 0;
+            padding: 0 20px;
+            margin-top: 10px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-content.open {
+            max-height: 200px;
+            opacity: 1;
+            padding: 15px 20px;
+        }
+
+        /* Developer Section */
+        #team {
+            padding: 40px 0;
+        }
+
+        #team h2 {
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+        }
+
+        #team button {
+            background-color: #ffffff;
+            color: #333;
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 10px;
+        }
+
+        #team button:hover {
+            background-color: #f0f4f8;
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .team-details {
+            display: none;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .team-details img {
+            width: 150px;
+            border-radius: 50%;
+            border: 5px solid #1e39be;
+            transition: transform 0.3s ease, opacity 0.6s;
+        }
+
+        .team-details p {
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            animation: fadeInUp 1.2s ease;
+            border-top: 5px solid #1e39be;
+        }
+
+        footer p {
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #1e39be;
+        }
+
+        /* Back to Top button */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #1e39be;
+            color: white;
+            padding: 15px;
+            font-size: 1.3rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #backToTop:hover {
+            background-color: #1e39be;
+        }
+
+      
+ 
+    /* About Button Styling with Multiple Animations */
+    #aboutButton {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background-color: #100b9b;
+        color: white;
+        padding: 10px 20px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    /* Hover Animation: Scale and Glow */
+    #aboutButton:hover {
+        background-color: #2980b9;
+        box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2), 0 0 20px rgba(41, 128, 185, 0.5);
+        transform: scale(1.1);
+    }
+
+    /* Focus Animation: Pulsate and Shadow */
+    #aboutButton:focus {
+        outline: none;
+        animation: pulsate 0.6s ease-in-out infinite;
+    }
+
+    /* Active Animation: Pressed Down Effect */
+    #aboutButton:active {
+        transform: scale(0.95);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+        background-color: #9ba625;
+    }
+
+    /* Radial Glow Effect on Hover */
+    #aboutButton::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 300%;
+        height: 300%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 10%, transparent 40%);
+        transition: width 0.5s ease, height 0.5s ease;
+        transform: translate(-50%, -50%);
+        z-index: 0;
+    }
+
+    #aboutButton:hover::before {
+        width: 0;
+        height: 0;
+    }
+
+    #aboutButton span {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Keyframes for Pulsate Animation */
+    @keyframes pulsate {
+        0% {
+            transform: scale(1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        50% {
+            transform: scale(1.05);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);
+        }
+        100% {
+            transform: scale(1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+    }
+
+    /* Keyframes for Color Shift Animation */
+    @keyframes colorShift {
+        0% {
+            background-color: #3498db;
+        }
+        50% {
+            background-color: #2980b9;
+        }
+        100% {
+            background-color: #3498db;
+        }
+    }
+
+    /* Keyframes for Ripple Effect */
+    @keyframes ripple {
+        0% {
+            transform: scale(0.5);
+            opacity: 0.7;
+        }
+        100% {
+            transform: scale(4);
+            opacity: 0;
+        }
+    }
+
+    /* Adding Ripple Effect on Click */
+    #aboutButton:active::after {
+        content: '';
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background: rgba(255, 255, 255, 0.5);
+        display: block;
+        border-radius: 50%;
+        animation: ripple 0.6s linear;
+        transform: scale(0.5);
+        opacity: 0.7;
+        top: 50%;
+        left: 50%;
+        pointer-events: none;
+        z-index: 0;
+        transform: translate(-50%, -50%);
+    }
+
+
+
+        /* Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .close {
+            color: red;
+            font-size: 2rem;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            cursor: pointer;
+        }
+
+        /* Modal Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Animated Background for Hero Section */
+        @keyframes gradientAnimation {
+            0% {
+                background-position: 0% 0%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            100% {
+                background-position: 0% 0%;
+            }
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
+            background-size: 200% 200%;
+            animation: gradientAnimation 5s ease infinite;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        header > * {
+            position: relative;
+            z-index: 1;
+        }
+        a{
+            text-decoration: none;
+            color: white
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Evalsmart</h1>
+        <p>AI-driven academic paper evaluation.</p>
+    </header>
+
+    <!-- About Button -->
+    <button id="aboutButton">About</button>
+
+    <main>
+        <div class="content">
+            <!-- Call to Action -->
+            <section id="cta">
+                <div>
+                    <button id="uploadButton"><a href="{{url_for('page1')}}">Evaluate</a></button>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about">
+                <h2>About Evalsmart</h2>
+                <img src="/static/images/logo.PNG" alt="Evalsmart Logo">
+                <p>Evalsmart uses advanced AI to evaluate academic papers, offering feedback on grammar, structure, and clarity.</p>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features">
+                <h2>Features</h2>
+                <div class="feature-btn" id="plagiarismButton">Plagiarism Detection <span>+</span></div>
+                <div class="feature-content" id="plagiarismContent">
+                    <p>Our plagiarism detection tool ensures your academic papers are original by comparing them with a vast database of scholarly work.</p>
+                </div>
+
+                <div class="feature-btn" id="grammarButton">Grammar Check <span>+</span></div>
+                <div class="feature-content" id="grammarContent">
+                    <p>Ensure your writing is grammatically correct with our AI-powered grammar checking feature.</p>
+                </div>
+
+                <div class="feature-btn" id="structureButton">Structure Analysis <span>+</span></div>
+                <div class="feature-content" id="structureContent">
+                    <p>Our structure analysis feature helps you organize your paper in a logical and coherent manner.</p>
+                </div>
+
+                <div class="feature-btn" id="feedbackButton">Detailed Feedback <span>+</span></div>
+                <div class="feature-content" id="feedbackContent">
+                    <p>Receive detailed feedback on your paper, including suggestions for improvement in various areas.</p>
+                </div>
+            </section>
+
+            <!-- Team Section -->
+            <section id="team">
+                <h2>Developed By</h2>
+                <button class="team-btn" data-developer="isaac">Isaac</button>
+                <button class="team-btn" data-developer="shaguftha">Shaguftha</button>
+                <button class="team-btn" data-developer="sameer">Sameer</button>
+                <button class="team-btn" data-developer="sirish">Sirish</button>
+
+                <div class="team-details" id="isaac-details">
+                    <img src="/static/images/issaq.jpg" alt="Isaaq">
+                    <p>Isaac - Backend Developer</p>
+                </div>
+                <div class="team-details" id="shaguftha-details">
+                    <img src="/static/images/shaguftha.JPG" alt="Shaguftha">
+                    <p>Shaguftha - UI/UX Designer</p>
+                </div>
+                <div class="team-details" id="sameer-details">
+                    <img src="/static/images/sameer.jpg" alt="Sameer">
+                    <p>Sameer - Frontend Developer</p>
+                </div>
+                <div class="team-details" id="sirish-details">
+                    <img src="/static/images/sirish.jpg" alt="Sirish">
+                    <p>Sirish - Lead Developer</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Back to Top Button -->
+    <div id="backToTop">↑</div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Evalsmart. All rights reserved.</p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>About Evalsmart</h2>
+            <p>Evalsmart is designed to help students and educators by providing AI-driven evaluation for academic papers.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript for Interactive Features -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var backToTopButton = document.getElementById("backToTop");
+            var aboutButton = document.getElementById("aboutButton");
+            var modal = document.getElementById("modal");
+            var closeModal = document.querySelector(".close");
+            var teamButtons = document.querySelectorAll(".team-btn");
+            var teamDetails = document.querySelectorAll(".team-details");
+
+            // Back to top button functionality
+            window.addEventListener("scroll", function () {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add("show");
+                } else {
+                    backToTopButton.classList.remove("show");
+                }
+            });
+
+            backToTopButton.addEventListener("click", function () {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            });
+
+            // About button functionality
+            aboutButton.addEventListener("click", function () {
+                modal.style.display = "flex";
+            });
+
+            closeModal.addEventListener("click", function () {
+                modal.style.display = "none";
+            });
+
+            window.addEventListener("click", function (event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            });
+
+            // Feature buttons functionality
+            document.getElementById("plagiarismButton").addEventListener("click", function () {
+                toggleContent("plagiarismContent", this);
+            });
+
+            document.getElementById("grammarButton").addEventListener("click", function () {
+                toggleContent("grammarContent", this);
+            });
+
+            document.getElementById("structureButton").addEventListener("click", function () {
+                toggleContent("structureContent", this);
+            });
+
+            document.getElementById("feedbackButton").addEventListener("click", function () {
+                toggleContent("feedbackContent", this);
+            });
+
+            function toggleContent(contentId, button) {
+                var content = document.getElementById(contentId);
+                content.classList.toggle("open");
+
+                var span = button.querySelector("span");
+                if (content.classList.contains("open")) {
+                    span.textContent = "-";
+                } else {
+                    span.textContent = "+";
+                }
+            }
+
+            // Team buttons functionality
+            teamButtons.forEach(function(button) {
+                button.addEventListener("click", function() {
+                    var developerId = this.getAttribute("data-developer");
+                    teamDetails.forEach(function(detail) {
+                        detail.style.display = "none";
+                    });
+                    document.getElementById(developerId + "-details").style.display = "block";
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff; /* Changed to white */
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+h1 {
+    color: #007bff; /* Changed to #007bff */
+}
+
+label {
+    display: block;
+    margin: 15px 0 5px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    background-color: #007bff; /* Changed to #007bff */
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3; /* Slightly darker shade of #007bff */
+}
+
+.hidden {
+    display: none;
+}
+
+#cameraView {
+    margin: 10px 0;
+    position: relative;
+}
+
+#video {
+    width: 100%;
+    height: auto;
+}
+
+#captureButton {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #007bff; /* Changed to #007bff */
+    color: #fff;
+}
+
+#thankYou h2 {
+    color: #007bff; /* Changed to #007bff */
+    font-size: 2em;
+    margin-top: 20px;
+}
+
+#thankYou {
+    animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

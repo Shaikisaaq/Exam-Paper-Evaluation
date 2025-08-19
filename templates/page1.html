@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Capture and Upload</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Image Capture and Upload System</h1>
+
+        <!-- Form for selecting number of images and capture/upload mode -->
+        <div>
+            <label for="num_images">Number of Images:</label>
+            <input type="number" id="num_images" min="1" max="10" required>
+            <br><br>
+            <label for="capture_option">Capture or Upload:</label>
+            <select id="capture_option">
+                <option value="capture">Capture with Camera</option>
+                <option value="upload">Upload from Computer</option>
+            </select>
+            <br><br>
+            <button id="submitNumImages">Submit</button>
+        </div>
+
+        <!-- Sections for displaying image capture or upload options -->
+        <div id="imageSections"></div>
+
+        <!-- Camera container for capturing images -->
+        <div id="cameraContainer">
+            <video id="video" width="640" height="480" autoplay></video>
+            <br>
+            <button id="captureNow">Capture</button>
+            <canvas id="canvas" width="640" height="480" style="display: none;"></canvas>
+        </div>
+
+        <!-- Next button for submitting captured/uploaded images -->
+        <button id="nextButton">Next</button>
+
+        <!-- Loading animation -->
+        <div id="loadingAnimation" style="display: none;">Loading...</div>
+    </div>
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+
+</html>
